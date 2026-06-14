@@ -126,8 +126,8 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getPayloadFormatIndicator).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSize(TagLengthString::getValue, 2))
-        .withMessage("PayloadFormatIndicator value must be size equal two")
+      .must(stringSize(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_PAYLOAD_FORMAT_INDICATOR))
+        .withMessage(String.format("PayloadFormatIndicator value must be size equal %d", MerchantPresentedModeCodes.MAX_LENGTH_PAYLOAD_FORMAT_INDICATOR))
         .withAttempedValue(of(MerchantPresentedMode::getPayloadFormatIndicator).andThen(TagLengthString::getValue))
         .critical()
 
@@ -171,9 +171,9 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getPointOfInitiationMethod).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSize(TagLengthString::getValue, 2))
+      .must(stringSize(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_POINT_OF_INITIATION_METHOD))
         .when(not(nullValue()))
-        .withMessage("PointOfInitiationMethod value must be size equal two")
+        .withMessage(String.format("PointOfInitiationMethod value must be size equal %d", MerchantPresentedModeCodes.MAX_LENGTH_POINT_OF_INITIATION_METHOD))
         .withAttempedValue(of(MerchantPresentedMode::getPointOfInitiationMethod).andThen(TagLengthString::getValue))
         .critical()
 
@@ -218,8 +218,8 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getMerchantCategoryCode).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSize(TagLengthString::getValue, 4))
-        .withMessage("MerchantCategoryCode value must be size equal four")
+      .must(stringSize(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_MERCHANT_CATEGORY_CODE))
+        .withMessage(String.format("MerchantCategoryCode value must be size equal %d", MerchantPresentedModeCodes.MAX_LENGTH_MERCHANT_CATEGORY_CODE))
         .withAttempedValue(of(MerchantPresentedMode::getMerchantCategoryCode).andThen(TagLengthString::getValue))
         .critical();
 
@@ -258,8 +258,8 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getTransactionCurrency).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSize(TagLengthString::getValue, 3))
-        .withMessage("TransactionCurrency value must be size equal three")
+      .must(stringSize(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_TRANSACTION_CURRENCY))
+        .withMessage(String.format("TransactionCurrency value must be size equal %d", MerchantPresentedModeCodes.MAX_LENGTH_TRANSACTION_CURRENCY))
         .withAttempedValue(of(MerchantPresentedMode::getTransactionCurrency).andThen(TagLengthString::getValue))
         .critical();
 
@@ -298,9 +298,9 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getTransactionAmount).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, 13))
+      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_TRANSACTION_AMOUNT))
         .when(not(nullValue()))
-        .withMessage("TransactionAmount value must be less then or equal size thirteen")
+        .withMessage(String.format("TransactionAmount value must be less then or equal size %d", MerchantPresentedModeCodes.MAX_LENGTH_TRANSACTION_AMOUNT))
         .withAttempedValue(of(MerchantPresentedMode::getTransactionAmount).andThen(TagLengthString::getValue))
         .critical()
 
@@ -351,9 +351,9 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getTipOrConvenienceIndicator).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSize(TagLengthString::getValue, 2))
+      .must(stringSize(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_TIP_OR_CONVENIENCE_INDICATOR))
         .when(not(nullValue()))
-        .withMessage("TipOrConvenienceIndicator value must be size equal two")
+        .withMessage(String.format("TipOrConvenienceIndicator value must be size equal %d", MerchantPresentedModeCodes.MAX_LENGTH_TIP_OR_CONVENIENCE_INDICATOR))
         .withAttempedValue(of(MerchantPresentedMode::getTipOrConvenienceIndicator).andThen(TagLengthString::getValue))
         .critical()
 
@@ -398,9 +398,9 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getValueOfConvenienceFeeFixed).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, 13))
+      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_VALUE_OF_CONVENIENCE_FEE_FIXED))
         .when(not(nullValue()))
-        .withMessage("ValueOfConvenienceFeeFixed value must be less then or equal size thirteen")
+        .withMessage(String.format("ValueOfConvenienceFeeFixed value must be less then or equal size %d", MerchantPresentedModeCodes.MAX_LENGTH_VALUE_OF_CONVENIENCE_FEE_FIXED))
         .withAttempedValue(of(MerchantPresentedMode::getValueOfConvenienceFeeFixed).andThen(TagLengthString::getValue))
         .critical()
 
@@ -445,9 +445,9 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getValueOfConvenienceFeePercentage).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, 5))
+      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_VALUE_OF_CONVENIENCE_FEE_PERCENTAGE))
         .when(not(nullValue()))
-        .withMessage("ValueOfConvenienceFeePercentage value must be less then or equal size five")
+        .withMessage(String.format("ValueOfConvenienceFeePercentage value must be less then or equal size %d", MerchantPresentedModeCodes.MAX_LENGTH_VALUE_OF_CONVENIENCE_FEE_PERCENTAGE))
         .withAttempedValue(of(MerchantPresentedMode::getValueOfConvenienceFeePercentage).andThen(TagLengthString::getValue))
         .critical()
 
@@ -493,8 +493,8 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getCountryCode).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSize(TagLengthString::getValue, 2))
-        .withMessage("CountryCode value must be size equal two")
+      .must(stringSize(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_COUNTRY_CODE))
+        .withMessage(String.format("CountryCode value must be size equal %d", MerchantPresentedModeCodes.MAX_LENGTH_COUNTRY_CODE))
         .withAttempedValue(of(MerchantPresentedMode::getCountryCode).andThen(TagLengthString::getValue))
         .critical();
 
@@ -528,8 +528,8 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getMerchantName).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, 25))
-        .withMessage("MerchantName value must less than or equal size equal twenty-five")
+      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_MERCHANT_NAME))
+        .withMessage(String.format("MerchantName value must less than or equal size %d", MerchantPresentedModeCodes.MAX_LENGTH_MERCHANT_NAME))
         .withAttempedValue(of(MerchantPresentedMode::getMerchantName).andThen(TagLengthString::getValue))
         .critical();
 
@@ -563,8 +563,8 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getMerchantCity).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, 15))
-        .withMessage("MerchantCity value is must less than or equal size fifteen")
+      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_MERCHANT_CITY))
+        .withMessage(String.format("MerchantCity value is must less than or equal size %d", MerchantPresentedModeCodes.MAX_LENGTH_MERCHANT_CITY))
         .withAttempedValue(of(MerchantPresentedMode::getMerchantCity).andThen(TagLengthString::getValue))
         .critical();
 
@@ -603,9 +603,9 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getPostalCode).andThen(TagLengthString::getValue))
         .critical()
 
-      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, 10))
+      .must(stringSizeLessThanOrEqual(TagLengthString::getValue, MerchantPresentedModeCodes.MAX_LENGTH_POSTAL_CODE))
         .when(not(nullValue()))
-        .withMessage("PostalCode value must less then or equal size ten")
+        .withMessage(String.format("PostalCode value must less then or equal size %d", MerchantPresentedModeCodes.MAX_LENGTH_POSTAL_CODE))
         .withAttempedValue(of(MerchantPresentedMode::getPostalCode).andThen(TagLengthString::getValue))
         .critical();
 
@@ -644,9 +644,9 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getAdditionalDataField).andThen(AdditionalDataFieldTemplate::getValue))
         .critical()
 
-      .must(stringSizeLessThanOrEqual(of(AdditionalDataFieldTemplate::getValue).andThen(AdditionalDataField::toString), 99))
+      .must(stringSizeLessThanOrEqual(of(AdditionalDataFieldTemplate::getValue).andThen(AdditionalDataField::toString), MerchantPresentedModeCodes.MAX_LENGTH_ADDITIONAL_DATA_FIELD_TEMPLATE))
         .when(not(nullValue()))
-        .withMessage("AdditionalDataField value must less then or equal size ninety-nine")
+        .withMessage(String.format("AdditionalDataField value must less then or equal size %d", MerchantPresentedModeCodes.MAX_LENGTH_ADDITIONAL_DATA_FIELD_TEMPLATE))
         .withAttempedValue(of(MerchantPresentedMode::getAdditionalDataField).andThen(AdditionalDataFieldTemplate::toString))
         .critical()
 
@@ -682,9 +682,9 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
         .withAttempedValue(of(MerchantPresentedMode::getMerchantInformationLanguage).andThen(MerchantInformationLanguageTemplate::getTag))
         .critical()
 
-      .must(stringSizeLessThanOrEqual(of(MerchantInformationLanguageTemplate::getValue).andThen(MerchantInformationLanguage::toString), 99))
+      .must(stringSizeLessThanOrEqual(of(MerchantInformationLanguageTemplate::getValue).andThen(MerchantInformationLanguage::toString), MerchantPresentedModeCodes.MAX_LENGTH_MERCHANT_INFORMATION_LANGUAGE_TEMPLATE))
         .when(not(nullValue()))
-        .withMessage("MerchantInformationLanguage value must less then or equal size ninety-nine")
+        .withMessage(String.format("MerchantInformationLanguage value must less then or equal size %d", MerchantPresentedModeCodes.MAX_LENGTH_MERCHANT_INFORMATION_LANGUAGE_TEMPLATE))
         .withAttempedValue(of(MerchantPresentedMode::getAdditionalDataField).andThen(AdditionalDataFieldTemplate::toString))
         .critical()
 
@@ -755,7 +755,10 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
 
     ruleForEach(of(MerchantPresentedMode::getMerchantAccountInformation).andThen(Map::values))
       .whenever(greaterThan(Collection::size, 0))
-        .withValidator(new MerchantAccountInformationTemplateValidator("02", "51", 99));
+        .withValidator(new MerchantAccountInformationTemplateValidator(
+          MerchantPresentedModeCodes.ID_MERCHANT_ACCOUNT_INFORMATION_RESERVED_RANGE_START,
+          MerchantPresentedModeCodes.ID_MERCHANT_ACCOUNT_INFORMATION_RESERVED_ADDITIONAL_RANGE_END,
+          MerchantPresentedModeCodes.MAX_LENGTH_MERCHANT_ACCOUNT_INFORMATION_TEMPLATE));
 
     /**
      *
@@ -768,7 +771,11 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
 
     ruleForEach("RFUforEMVCo", of(MerchantPresentedMode::getRFUforEMVCo).andThen(Map::values))
       .whenever(greaterThan(Collection::size, 0))
-        .withValidator(new TagLengthStringValidator("MerchantPresentedMode.RFUforEMVCo", "65", "79", 99));
+        .withValidator(new TagLengthStringValidator(
+          "MerchantPresentedMode.RFUforEMVCo",
+          MerchantPresentedModeCodes.ID_RFU_FOR_EMVCO_RANGE_START,
+          MerchantPresentedModeCodes.ID_RFU_FOR_EMVCO_RANGE_END,
+          MerchantPresentedModeCodes.MAX_LENGTH_RFU_FOR_EMVCO));
 
     /**
      *
@@ -780,7 +787,10 @@ public class MerchantPresentedModeValidator extends AbstractValidator<MerchantPr
 
     ruleForEach(of(MerchantPresentedMode::getUnreserveds).andThen(Map::values))
       .whenever(greaterThan(Collection::size, 0))
-        .withValidator(new UnreservedTemplateValidator("80", "99", 99));
+        .withValidator(new UnreservedTemplateValidator(
+          MerchantPresentedModeCodes.ID_UNRESERVED_TEMPLATES_RANGE_START,
+          MerchantPresentedModeCodes.ID_UNRESERVED_TEMPLATES_RANGE_END,
+          MerchantPresentedModeCodes.MAX_LENGTH_UNRESERVED_TEMPLATE));
 
   }
 

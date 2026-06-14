@@ -17,7 +17,9 @@
 package com.emv.qrcode.core.model.mpm;
 
 import static org.hamcrest.CoreMatchers.equalTo;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
@@ -53,6 +55,100 @@ public class TagLengthStringTest {
     tagLengthString.setValue(StringUtils.EMPTY);
 
     assertThat(tagLengthString.toString(), equalTo(StringUtils.EMPTY));
+  }
+
+  @Test
+  public void testConstructorWithMaxLengthSuccess() {
+    final TagLengthString tagLengthString = new TagLengthString("02", "1234", 10);
+
+    assertThat(tagLengthString.getTag(), equalTo("02"));
+    assertThat(tagLengthString.getValue(), equalTo("1234"));
+    assertThat(tagLengthString.getMaxLength(), equalTo(10));
+  }
+
+  @Test
+  public void testConstructorWithMaxLengthWhenValueAtLimit() {
+    final TagLengthString tagLengthString = new TagLengthString("02", "1234", 4);
+
+    assertThat(tagLengthString.getValue(), equalTo("1234"));
+    assertThat(tagLengthString.getMaxLength(), equalTo(4));
+  }
+
+  @Test
+  public void testConstructorWithMaxLengthWhenValueExceedsLimit() {
+    final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+      new TagLengthString("02", "12345", 4);
+    });
+
+    assertThat(exception.getMessage(), equalTo("Value length 5 exceeds maximum allowed length 4"));
+  }
+
+  @Test
+  public void testConstructorWithMaxLengthWhenValueIsNull() {
+    final TagLengthString tagLengthString = new TagLengthString("02", null, 4);
+
+    assertThat(tagLengthString.getValue(), nullValue());
+    assertThat(tagLengthString.getMaxLength(), equalTo(4));
+  }
+
+  @Test
+  public void testConstructorWithoutMaxLengthBackwardCompatible() {
+    final TagLengthString tagLengthString = new TagLengthString("02", "1234567890");
+
+    assertThat(tagLengthString.getValue(), equalTo("1234567890"));
+    assertThat(tagLengthString.getMaxLength(), nullValue());
+  }
+
+  @Test
+  public void testSetValueWithMaxLengthSuccess() {
+    final TagLengthString tagLengthString = new TagLengthString();
+    tagLengthString.setTag("02");
+    tagLengthString.setMaxLength(10);
+    tagLengthString.setValue("1234");
+
+    assertThat(tagLengthString.getValue(), equalTo("1234"));
+  }
+
+  @Test
+  public void testSetValueWithMaxLengthWhenValueExceedsLimit() {
+    final TagLengthString tagLengthString = new TagLengthString();
+    tagLengthString.setTag("02");
+    tagLengthString.setMaxLength(4);
+
+    final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+      tagLengthString.setValue("12345");
+    });
+
+    assertThat(exception.getMessage(), equalTo("Value length 5 exceeds maximum allowed length 4"));
+  }
+
+  @Test
+  public void testSetValueWithNullMaxLengthNoValidation() {
+    final TagLengthString tagLengthString = new TagLengthString();
+    tagLengthString.setTag("02");
+    tagLengthString.setValue("1234567890");
+
+    assertThat(tagLengthString.getValue(), equalTo("1234567890"));
+    assertThat(tagLengthString.getMaxLength(), nullValue());
+  }
+
+  @Test
+  public void testSetValueWithMaxLengthWhenValueIsNull() {
+    final TagLengthString tagLengthString = new TagLengthString();
+    tagLengthString.setTag("02");
+    tagLengthString.setMaxLength(4);
+    tagLengthString.setValue(null);
+
+    assertThat(tagLengthString.getValue(), nullValue());
+  }
+
+  @Test
+  public void testNoArgConstructorBackwardCompatible() {
+    final TagLengthString tagLengthString = new TagLengthString();
+
+    assertThat(tagLengthString.getTag(), nullValue());
+    assertThat(tagLengthString.getValue(), nullValue());
+    assertThat(tagLengthString.getMaxLength(), nullValue());
   }
 
 }

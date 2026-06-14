@@ -20,6 +20,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import com.emv.qrcode.core.model.TLV;
 
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
@@ -30,6 +31,7 @@ import lombok.Setter;
  *
  * @see TLV
  */
+@Getter
 @Setter
 @NoArgsConstructor
 public class TagLengthString implements TLV<String, String> {
@@ -40,6 +42,8 @@ public class TagLengthString implements TLV<String, String> {
 
   private String value;
 
+  private Integer maxLength;
+
   /**
    * Constructs a TagLengthString with the specified tag and value.
    *
@@ -49,6 +53,39 @@ public class TagLengthString implements TLV<String, String> {
   public TagLengthString(final String tag, final String value) {
     this.tag = tag;
     this.value = value;
+  }
+
+  /**
+   * Constructs a TagLengthString with the specified tag, value, and max length.
+   *
+   * @param tag       the tag identifier
+   * @param value     the value to store
+   * @param maxLength the maximum allowed length of the value
+   * @throws IllegalArgumentException if the value length exceeds maxLength
+   */
+  public TagLengthString(final String tag, final String value, final Integer maxLength) {
+    this.tag = tag;
+    this.maxLength = maxLength;
+    validateValueLength(value, maxLength);
+    this.value = value;
+  }
+
+  /**
+   * Sets the value of this TagLengthString.
+   *
+   * @param value the value to set
+   * @throws IllegalArgumentException if the value length exceeds maxLength
+   */
+  public void setValue(final String value) {
+    validateValueLength(value, this.maxLength);
+    this.value = value;
+  }
+
+  private static void validateValueLength(final String value, final Integer maxLength) {
+    if (maxLength != null && value != null && value.length() > maxLength) {
+      throw new IllegalArgumentException(
+        String.format("Value length %d exceeds maximum allowed length %d", value.length(), maxLength));
+    }
   }
 
   @Override
